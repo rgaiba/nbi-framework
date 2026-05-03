@@ -73,7 +73,7 @@ export default function About() {
       </h1>
 
       <p className="about-text">
-        Current artificial intelligence (AI) evaluation methods ask, "Is AI better than clinicians?" While this question is necessary, it is not sufficient. It does not translate directly into improved diagnostic accuracy or outcomes unless clinicians use AI and change their decisions as a result. In contrast to the now-common phrase "human-in-the-loop," AI is, in fact, in the loop, and clinicians make final clinical decisions after implicit Bayesian reasoning. Biases both in favor of and against AI have been well documented, and delivering the benefits of higher AI accuracy depends on baseline diagnostic accuracies and patterns of AI utilization by clinicians.
+        Current artificial intelligence (AI) evaluation methods ask, "Is AI better than clinicians?" While this question is necessary, it is not sufficient. An accurate AI does not translate directly into improved diagnostic accuracy or outcomes unless clinicians use it and change their decisions as a result. Clinical decisions are implicitly Bayesian, and AI is often one of the considerations. In contrast to the now-common phrase "human-in-the-loop," AI is, in fact, in the loop, and clinicians make the final decisions. Biases both in favor of and against AI have been well documented, and delivering the benefits of higher AI accuracy depends on baseline diagnostic accuracies and patterns of AI utilization by clinicians.
       </p>
 
       <p className="about-text">
@@ -81,7 +81,7 @@ export default function About() {
       </p>
 
       <p className="about-text">
-        The primary output is a Net Beneficial Influence (NBI), along with four secondary metrics that quantitatively characterize the outcome of AI-clinician interaction. The following four patterns demonstrate the multiple possibilities across different levels of AI accuracy and clinician trust.
+        The primary output is a Net Beneficial Influence (NBI), along with four secondary metrics that quantitatively characterize the outcome of AI-clinician interaction. The following four patterns demonstrate the possibilities across different levels of AI accuracy and clinician trust.
       </p>
 
       <div className="signature-grid">
