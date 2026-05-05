@@ -1,101 +1,130 @@
-# NBI Framework — Interactive Demo
+# Net Beneficial Influence (NBI) Framework
 
-The **Net Beneficial Influence (NBI) Framework** quantifies the directional impact of any binary AI clinical decision-support tool on expert decisions. This site is a public, interactive demonstration of the framework, built as a single-page React app and deployed as static files via GitHub Pages.
+**An interactive calculator and conceptual framework for evaluating cooperative human-AI clinical decision-making.**
 
-**Live demo:** https://nbi.rahulgaibamd.com (once DNS is configured)
-**Originator:** Rahul Gaiba, MD — Version 1.0, April 2026
+Live demo: **[nbi.rahulgaibamd.com](https://nbi.rahulgaibamd.com)**
 
-## What it does
+---
 
-- Walks through the four-step operational sequence of NBI.
-- Renders the 2 × 2 adjudication matrix (B / H / IR / AR) live.
-- Computes all five canonical metrics — **NBI · AIR · ECR · EIR · DIR** — in real time from any of four input modes.
-- Includes a sensitivity sweep so users can see how each metric responds to a single perturbed count.
+## Background
+
+Current artificial intelligence (AI) evaluation methods ask, *"Is AI better than clinicians?"* While this question is necessary, it is not sufficient. An accurate AI does not translate directly into improved diagnostic accuracy or outcomes unless clinicians use it and change their decisions as a result. Clinical decisions are implicitly Bayesian, and AI is often one of the considerations. In contrast to the now-common phrase *"human-in-the-loop,"* AI is, in fact, in the loop, and clinicians make the final decisions. Biases both in favor of and against AI have been well documented, and delivering the benefits of higher AI accuracy depends on baseline diagnostic accuracies and patterns of AI utilization by clinicians.
+
+## What this framework does
+
+The **Net Beneficial Influence (NBI) framework** asks, *"Does using AI make clinicians better?"*
+
+A 2 × 2 matrix adjudicates the initial and final clinician decisions after AI inputs against a reference standard. Cases in which AI and clinicians agree on a decision offer no incremental accuracy gains for clinicians attributable to AI use, so they are excluded from the calculation. Only cases of disagreement are included.
+
+Each disagreement case sorts into one of four cells:
+
+| | Decision changed (ΔD = 1) | Decision unchanged (ΔD = 0) |
+|---|---|---|
+| **Initially wrong** (D<sub>i</sub> ≠ R) | **B** — Beneficial change | **IR** — Inappropriate resistance |
+| **Initially right** (D<sub>i</sub> = R) | **H** — Harmful change | **AR** — Appropriate resistance |
+
+Five explainable metrics derive from this 2 × 2:
+
+| Metric | Formula | Interpretation |
+|---|---|---|
+| **NBI** | (B − H) / N<sub>disagree</sub> × 100 | Net beneficial influence (primary outcome) |
+| **AIR** | B / (B + H) | Appropriate Influence Ratio (change quality) |
+| **ECR** | B / (B + IR) × 100 | Error Correction Rate |
+| **EIR** | H / (H + AR) × 100 | Error Induction Rate |
+| **DIR** | (B + H) / N<sub>disagree</sub> × 100 | Decision Influence Rate (overall change rate) |
+
+## Using the calculator
+
+The site has two views: **Calculator** (the home view) and **About**.
+
+The **Calculator** view has three input modes accessible as tabs:
+
+- **Definitions** — variable definitions, the adjudication matrix structure, and a collapsible Formulae section with all five metric definitions.
+- **Per-case** — add cases one row at a time (D<sub>i</sub>, A, D<sub>f</sub>, R, all binary 0/1). Each row auto-classifies. CSV upload also supported.
+- **Direct** — set the four counts (B, H, IR, AR) directly with random sample and reset buttons.
+
+The **dashboard** on the right (or below, on phones) recomputes all five metrics live as you change inputs. Each metric shows its value, 95% confidence interval (Wilson score for proportions; multinomial-difference variance for NBI), and a static interpretation. An "Adjudication matrix and influence flow" detail panel is available behind a toggle.
+
+The **About** view introduces the framework with four signature patterns illustrating different combinations of clinician trust and AI accuracy, plus a limitations section.
 
 ## Local development
 
+Requires Node.js 20 or later.
+
 ```bash
+# Install
 npm install
+
+# Develop with hot reload
 npm run dev          # http://localhost:5173
+
+# Production build (offline-capable; all assets self-hosted)
+npm run build        # outputs to dist/
+
+# Preview the production build
+npm run preview      # http://localhost:4173
 ```
-
-## Production build
-
-```bash
-npm run build        # outputs to ./dist
-npm run preview      # local preview of the built bundle
-```
-
-## Deployment to GitHub Pages
-
-This repo is configured to deploy automatically on every push to `main` via the workflow at `.github/workflows/deploy.yml`. To enable it the first time:
-
-1. Push the repo to GitHub.
-2. In the repo, go to **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. The first push to `main` will build and publish the site at `https://<your-username>.github.io/<repo-name>` (or the custom domain below).
-
-### Custom subdomain — `nbi.rahulgaibamd.com`
-
-The `public/CNAME` file contains `nbi.rahulgaibamd.com` and Vite will copy it into the build output, so GitHub Pages will pick it up automatically.
-
-To wire the DNS at your registrar (where `rahulgaibamd.com` lives), add a **CNAME** record:
-
-| Host  | Type  | Value                            |
-| ----- | ----- | -------------------------------- |
-| `nbi` | CNAME | `<your-github-username>.github.io` |
-
-After DNS propagates (usually < 1 hour), GitHub Pages will provision an HTTPS certificate automatically. In **Settings → Pages**, the "Custom domain" field should show `nbi.rahulgaibamd.com` with a green check, and "Enforce HTTPS" should be enabled.
-
-> **Note**: `vite.config.js` sets `base: '/'` because the site is served at the root of a custom domain. If you ever decide to host without a custom domain (e.g. at `username.github.io/nbi-website`), change `base` to `'/nbi-website/'` and rebuild.
 
 ## Project structure
 
 ```
 src/
-├── App.jsx                      # composition + global state
-├── main.jsx
+├── App.jsx                          composition root
+├── main.jsx                          font and CSS imports
 ├── components/
-│   ├── Nav.jsx                  # sticky, mobile-friendly nav
-│   ├── Hero.jsx                 # title + lede + CTA
-│   ├── Walkthrough.jsx          # 4-step framework explainer + 2x2 + formulas
-│   ├── About.jsx                # framework provenance, citation
+│   ├── About.jsx                     About page (signature cards + limitations)
+│   ├── Nav.jsx
 │   ├── Footer.jsx
 │   ├── Calculator/
-│   │   ├── Calculator.jsx       # tabbed input chooser
-│   │   ├── ScenarioInput.jsx    # pre-built reader profiles
-│   │   ├── DirectInput.jsx      # B/H/IR/AR sliders + numbers
-│   │   ├── PerCaseInput.jsx     # row-by-row Di/A/Df/R input
-│   │   └── CsvInput.jsx         # CSV upload + papaparse
-│   └── Dashboard/
-│       ├── Dashboard.jsx
-│       ├── MetricCards.jsx      # 5 metric cards
-│       ├── OutcomesMatrix.jsx   # live 2x2 with intensity shading
-│       ├── FlowChart.jsx        # stacked-bar decomposition
-│       └── SensitivitySweep.jsx # Recharts line chart
+│   │   ├── Calculator.jsx
+│   │   ├── DefinitionsInput.jsx
+│   │   ├── DirectInput.jsx
+│   │   └── PerCaseInput.jsx
+│   ├── Dashboard/
+│   │   ├── Dashboard.jsx
+│   │   ├── NbiHero.jsx
+│   │   ├── SmallMetrics.jsx
+│   │   ├── InfluenceFlow.jsx
+│   │   └── metrics-config.jsx
+│   └── shared/
+│       ├── Chip.jsx
+│       ├── Fraction.jsx
+│       └── AdjudicationMatrix.jsx
 ├── lib/
-│   ├── nbi.js                   # core math: adjudication + metrics
-│   └── scenarios.js             # preset reader profiles
+│   └── nbi.js                        core math (adjudication, metrics, CIs)
 └── styles/
-    ├── theme.css                # design tokens, fluid typography
-    └── components.css           # all component styles
+    ├── theme.css                     design tokens
+    ├── shared.css                    chips, fractions, matrix, legend
+    ├── nav.css
+    ├── layout.css
+    ├── calculator.css
+    ├── dashboard.css
+    └── about.css
 ```
 
-## Math reference
+Build tooling: Vite + React 18, no runtime dependencies beyond React. Fonts (Source Serif 4, DM Sans, JetBrains Mono) are bundled via `@fontsource` so the deployed site has zero external network dependencies.
 
-```
-N_disagree = B + H + AR + IR
+## Deployment
 
-NBI = (B − H) / N_disagree × 100        ← primary
-AIR = B / (B + H)
-ECR = B / (B + IR) × 100
-EIR = H / (H + AR) × 100
-DIR = (B + H) / N_disagree × 100
-```
+Continuous deployment to GitHub Pages via `.github/workflows/deploy.yml`. Every push to `main` triggers a build and publishes to the custom domain via the `public/CNAME` file.
 
 ## Citation
 
-> Gaiba R. *The Net Beneficial Influence Framework: Quantifying Cooperative Human-AI Decision-Making.* Version 1.0. April 2026. nbi.rahulgaibamd.com
+If you use the framework or this calculator, please cite as:
+
+> Gaiba, R. *The Net Beneficial Influence Framework: Quantifying Cooperative Human-AI Decision-Making.* Version 1.0. May 2026. [nbi.rahulgaibamd.com](https://nbi.rahulgaibamd.com).
+
+A formal methods description is forthcoming.
+
+A `CITATION.cff` file is included in the repository root; GitHub renders a "Cite this repository" button that emits BibTeX, APA, and other formats automatically.
 
 ## License
 
-© Rahul Gaiba, MD. All rights reserved.
+MIT — see [LICENSE](LICENSE).
+
+The MIT license covers the source code in this repository. The Net Beneficial Influence framework methodology is the intellectual contribution of Rahul Gaiba, MD; please attribute appropriately when describing the framework in derivative work, presentations, or publications.
+
+## Author
+
+**Rahul Gaiba, MD**
+Bayhealth Medical Center, Dover, Delaware, USA

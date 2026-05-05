@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use the Net Beneficial Influence framework or this calculator, please cite it as below."
+title: "The Net Beneficial Influence Framework: Quantifying Cooperative Human-AI Decision-Making"
+abstract: "Current AI evaluation methods ask whether algorithms are better than clinicians. The Net Beneficial Influence (NBI) framework instead asks whether using AI makes clinicians better. It restricts adjudication to disagreement cases (the only situation in which AI can causally influence a decision), classifies each disagreement against a reference standard into one of four cells (B, H, IR, AR), and derives five explainable metrics: NBI, AIR, ECR, EIR, DIR."
+authors:
+  - family-names: Gaiba
+    given-names: Rahul
+    affiliation: "Bayhealth Medical Center, Dover, Delaware, USA"
+type: software
+version: 1.0.0
+date-released: 2026-05-02
+url: "https://nbi.rahulgaibamd.com"
+repository-code: "https://github.com/rgaiba/nbi-framework"
+license: MIT
+keywords:
+  - artificial intelligence
+  - clinical decision support
+  - cooperative decision-making
+  - human-AI interaction
+  - automation bias
+  - algorithm aversion
+  - post-market surveillance
+  - clinical AI evaluation
