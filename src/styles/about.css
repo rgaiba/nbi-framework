@@ -54,6 +54,15 @@
   margin-bottom: 10px;
   line-height: 1.55;
 }
+.orcid-link {
+  color: var(--txt);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--txt-3);
+}
+.orcid-link:hover {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
 .about-citation {
   font-size: var(--fs-sm);
   color: var(--txt-3);

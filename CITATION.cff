@@ -6,6 +6,7 @@ authors:
   - family-names: Gaiba
     given-names: Rahul
     affiliation: "Bayhealth Medical Center, Dover, Delaware, USA"
+    orcid: "https://orcid.org/0000-0002-3256-1860"
 type: software
 version: 1.0.0
 date-released: 2026-05-02

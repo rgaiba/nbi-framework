@@ -99,7 +99,7 @@ export default function About() {
 
       <div className="about-author">
         <p className="about-author-line">
-          Rahul Gaiba, MD,<br />
+          <a href="https://orcid.org/0000-0002-3256-1860" className="orcid-link">Rahul Gaiba, MD</a>,<br />
           Bayhealth Medical Center, Dover, Delaware.
         </p>
         <p className="about-citation">

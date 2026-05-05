@@ -132,5 +132,5 @@ The Net Beneficial Influence framework methodology is the intellectual contribut
 
 ## Author
 
-**Rahul Gaiba, MD**
+**Rahul Gaiba, MD** [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--3256--1860-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-3256-1860)
 Bayhealth Medical Center, Dover, Delaware, USA
