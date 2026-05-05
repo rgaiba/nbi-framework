@@ -20,8 +20,8 @@ Each disagreement case sorts into one of four cells:
 
 | | Decision changed (ΔD = 1) | Decision unchanged (ΔD = 0) |
 |---|---|---|
-| **Initially wrong** (D<sub>i</sub> ≠ R) | **B** — Beneficial change | **IR** — Inappropriate resistance |
-| **Initially right** (D<sub>i</sub> = R) | **H** — Harmful change | **AR** — Appropriate resistance |
+| **Initially wrong** (D<sub>i</sub> ≠ R) | **B**: Beneficial change | **IR**: Inappropriate resistance |
+| **Initially right** (D<sub>i</sub> = R) | **H**: Harmful change | **AR**: Appropriate resistance |
 
 Five explainable metrics derive from this 2 × 2:
 
@@ -39,9 +39,9 @@ The site has two views: **Calculator** (the home view) and **About**.
 
 The **Calculator** view has three input modes accessible as tabs:
 
-- **Definitions** — variable definitions, the adjudication matrix structure, and a collapsible Formulae section with all five metric definitions.
-- **Per-case** — add cases one row at a time (D<sub>i</sub>, A, D<sub>f</sub>, R, all binary 0/1). Each row auto-classifies. CSV upload also supported.
-- **Direct** — set the four counts (B, H, IR, AR) directly with random sample and reset buttons.
+- **Definitions**: variable definitions, the adjudication matrix structure, and a collapsible Formulae section with all five metric definitions.
+- **Per-case**: add cases one row at a time (D<sub>i</sub>, A, D<sub>f</sub>, R, all binary 0/1). Each row auto-classifies. CSV upload also supported.
+- **Direct**: set the four counts (B, H, IR, AR) directly with random sample and reset buttons.
 
 The **dashboard** on the right (or below, on phones) recomputes all five metrics live as you change inputs. Each metric shows its value, 95% confidence interval (Wilson score for proportions; multinomial-difference variance for NBI), and a static interpretation. An "Adjudication matrix and influence flow" detail panel is available behind a toggle.
 

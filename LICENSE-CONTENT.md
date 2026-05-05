@@ -59,7 +59,7 @@ This license **covers**:
 
 This license **does not cover**:
 
-- The source code in this repository — that is licensed separately under
+- The source code in this repository, which is licensed separately under
   MIT (see [LICENSE](LICENSE))
 - Third-party assets included via package dependencies (each retains its
   own upstream license)
