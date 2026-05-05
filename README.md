@@ -120,9 +120,12 @@ A `CITATION.cff` file is included in the repository root; GitHub renders a "Cite
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+This repository is **dual-licensed** to reflect that it contains both software and intellectual content.
 
-The MIT license covers the source code in this repository. The Net Beneficial Influence framework methodology is the intellectual contribution of Rahul Gaiba, MD; please attribute appropriately when describing the framework in derivative work, presentations, or publications.
+- **Source code** — licensed under the **MIT License**. See [LICENSE](LICENSE).
+- **Documentation, methodology, and written content** (README, About page, framework definitions, instructional prose) — licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+
+The Net Beneficial Influence framework methodology is the intellectual contribution of Rahul Gaiba, MD. Please attribute appropriately when describing the framework in derivative work, presentations, or publications.
 
 ## Author
 

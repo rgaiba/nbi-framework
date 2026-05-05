@@ -8,6 +8,8 @@ export default function Footer() {
         <span aria-hidden="true">·</span>
         <span>Net Beneficial Influence Framework v1.0</span>
         <span aria-hidden="true">·</span>
+        <span>Code MIT &nbsp;·&nbsp; Content CC BY 4.0</span>
+        <span aria-hidden="true">·</span>
         <span><code className="formula">nbi.rahulgaibamd.com</code></span>
       </div>
     </footer>

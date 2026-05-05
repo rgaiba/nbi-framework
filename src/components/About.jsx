@@ -105,6 +105,9 @@ export default function About() {
         <p className="about-citation">
           Suggested citation: Gaiba, R. <em>The Net Beneficial Influence Framework: Quantifying Cooperative Human-AI Decision-Making.</em> Version 1.0. April 2026. nbi.rahulgaibamd.com. A formal methods description is forthcoming.
         </p>
+        <p className="about-citation">
+          Source code is released under the MIT License. The framework methodology and written content on this page are released under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+        </p>
       </div>
     </article>
   )
