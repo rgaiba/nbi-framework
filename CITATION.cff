@@ -12,6 +12,10 @@ date-released: 2026-05-02
 url: "https://nbi.rahulgaibamd.com"
 repository-code: "https://github.com/rgaiba/nbi-framework"
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.20043914
+    description: "Zenodo archive of v1.0.0"
 keywords:
   - artificial intelligence
   - clinical decision support

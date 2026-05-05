@@ -1,8 +1,13 @@
 # Net Beneficial Influence (NBI) Framework
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20043914.svg)](https://doi.org/10.5281/zenodo.20043914)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT.md)
+
 **An interactive calculator and conceptual framework for evaluating cooperative human-AI clinical decision-making.**
 
 Live demo: **[nbi.rahulgaibamd.com](https://nbi.rahulgaibamd.com)**
+Archived release: **[doi.org/10.5281/zenodo.20043914](https://doi.org/10.5281/zenodo.20043914)**
 
 ---
 
@@ -112,9 +117,7 @@ Continuous deployment to GitHub Pages via `.github/workflows/deploy.yml`. Every 
 
 If you use the framework or this calculator, please cite as:
 
-> Gaiba, R. *The Net Beneficial Influence Framework: Quantifying Cooperative Human-AI Decision-Making.* Version 1.0. May 2026. [nbi.rahulgaibamd.com](https://nbi.rahulgaibamd.com).
-
-A formal methods description is forthcoming.
+> Gaiba, R. *The Net Beneficial Influence Framework: Quantifying Cooperative Human-AI Decision-Making.* Version 1.0. Zenodo. 2026. https://doi.org/10.5281/zenodo.20043914
 
 A `CITATION.cff` file is included in the repository root; GitHub renders a "Cite this repository" button that emits BibTeX, APA, and other formats automatically.
 
