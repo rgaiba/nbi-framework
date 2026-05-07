@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { track } from '../../lib/analytics.js'
 import DefinitionsInput from './DefinitionsInput.jsx'
 import PerCaseInput from './PerCaseInput.jsx'
 import DirectInput from './DirectInput.jsx'
@@ -21,7 +22,7 @@ export default function Calculator({ counts, updateCounts }) {
             role="tab"
             aria-selected={tab === t.id}
             className={`calc-tab ${tab === t.id ? 'is-active' : ''}`}
-            onClick={() => setTab(t.id)}
+            onClick={() => { track(`tab-${t.id}`, `Tab: ${t.label}`); setTab(t.id) }}
           >
             {t.label}
           </button>

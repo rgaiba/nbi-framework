@@ -1,4 +1,5 @@
 import React from 'react'
+import { track } from '../../lib/analytics.js'
 
 const FIELDS = [
   { k: 'B',  label: 'Beneficial change',         hint: 'Wrong → Right',   cls: 'field-b'  },
@@ -62,8 +63,8 @@ export default function DirectInput({ counts, updateCounts }) {
       </div>
 
       <div className="direct-actions">
-        <button className="btn btn-ghost btn-sm" onClick={reset}>Reset</button>
-        <button className="btn btn-ghost btn-sm" onClick={sample}>Load Sample</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => { track('reset'); reset() }}>Reset</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => { track('load-sample', 'Load Sample'); sample() }}>Load Sample</button>
       </div>
     </div>
   )
