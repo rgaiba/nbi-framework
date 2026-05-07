@@ -63,7 +63,7 @@ export default function DirectInput({ counts, updateCounts }) {
 
       <div className="direct-actions">
         <button className="btn btn-ghost btn-sm" onClick={reset}>Reset</button>
-        <button className="btn btn-ghost btn-sm" onClick={sample}>Random Sample</button>
+        <button className="btn btn-ghost btn-sm" onClick={sample}>Load Sample</button>
       </div>
     </div>
   )
